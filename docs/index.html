@@ -288,6 +288,9 @@ details.more15>p{font-size:13.5px}
 .cst td.n,.cst th.n{white-space:nowrap}
 .exl{display:block}
 .exl+.exl{margin-top:6px}
+.ghlink{margin:18px 0 0}
+.ghlink a{display:inline-block;padding:8px 14px;border:1px solid var(--hair);border-radius:999px;color:#2d2b7a;text-decoration:none;font-size:14px}
+.ghlink a:hover{background:#efeee9}
 .tldr{border:1px solid var(--bd);background:#faf9f6;padding:16px 20px 6px;margin:0 0 28px}
 .tldr .cap{font:11px/16px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
 .tldr ul{margin:0;padding-left:18px}
@@ -314,6 +317,7 @@ details.more15>p{font-size:13.5px}
   <p class="lede">A transcript can get every word right and still get the meeting wrong. In a conversation between several people, knowing who made a commitment, raised an objection, or proposed an idea is just as important as knowing what was said.</p>
   <p class="lede">Multi-speaker conversations are a defining feature of workplace communication. In 2022, Zoom reported an average of seven participants per meeting.<sup><a href="#r4">4</a></sup> Doodle's 2023 State of Meetings report found that meetings with six to ten participants alone accounted for 43% of meetings in North America and 42% in Europe.<sup><a href="#r5">5</a></sup> A benchmark for real-world meeting transcription should reflect how these conversations actually unfold, with multiple speakers, interruptions, overlapping speech, and uneven participation.</p>
   <p class="lede">We built Real-Voice to measure how accurately speech-to-text systems capture what was said and who said it. We rank transcription systems by concatenated minimum-permutation word error rate (cpWER), a metric that accounts for both transcription accuracy and speaker attribution.</p>
+  <p class="ghlink"><a href="https://github.com/bear-ai-dev/real-voice">GitHub: public sessions, reference transcripts, every system's output and the scoring code →</a></p>
   <section id="results">
     <h2><span>01</span>Leaderboard</h2>
     <div class="lbwrap" data-view="c15">
@@ -652,7 +656,7 @@ details.more15>p{font-size:13.5px}
   </section>
 </article>
 </div>
-<footer><div class="wrap">Real-Voice is built by Specific. The public set and the scoring code are on <a href="https://github.com/bear-ai-dev/real-voice">GitHub</a>. Want a system added? <a href="mailto:santosh@withspecific.com">Reach out</a>.</div></footer>
+<footer><div class="wrap">Real-Voice is built by Specific. The public set and the scoring code are on <a href="https://github.com/bear-ai-dev/real-voice">GitHub</a>. Want your system on the leaderboard? <a href="mailto:santosh@withspecific.com">Send us API access</a> and we run it on all 128 sessions.</div></footer>
 <script>
 (function(){
   var figs=[].slice.call(document.querySelectorAll('figure.ex')), players=[];
