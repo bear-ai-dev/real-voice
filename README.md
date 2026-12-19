@@ -1,4 +1,4 @@
-# Real-Voice
+# Real-Voice 1.0
 
 A speech-to-text diarization benchmark built on real meetings.
 
