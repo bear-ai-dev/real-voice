@@ -1,0 +1,8 @@
+meeteval>=0.4.3
+pyannote.metrics>=4.0
+rapidfuzz>=3.0
+whisper-normalizer>=0.1
+numpy
+scipy
+indic-transliteration>=2.3
+soundfile>=0.12

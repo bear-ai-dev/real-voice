@@ -1,0 +1,4 @@
+data/public/audio/
+data/public/sessions/
+__pycache__/
+*.pyc

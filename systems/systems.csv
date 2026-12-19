@@ -1,0 +1,28 @@
+folder,vendor,model,output,sessions
+aircaps_a5s_async_v1,AirCaps,A5S Async v1,words with speakers,38
+assemblyai_3_6_realtime,AssemblyAI,Universal-3.6 Pro Realtime (streaming API),words with speakers,38
+assemblyai_stt_3_7,AssemblyAI,AssemblyAI-STT-3.7,words with speakers,38
+deepgram_nova_3,Deepgram,Nova-3,words with speakers,49
+dicow_3_3,BUT FIT,DiCoW v3.3 + DiariZen v2,words with speakers,15
+elevenlabs_scribe_v2,ElevenLabs,Scribe v2,words with speakers,49
+elevenlabs_scribe_v3,ElevenLabs,Scribe v3,words with speakers,49
+google_gemini_transcribe_1,Google,Gemini Transcribe 1,words with speakers,49
+meta_muse_voice_transcribe,Meta,Muse Voice Transcribe 1.0,words with speakers,49
+microsoft_mai_transcribe_2_5,Microsoft,MAI-Transcribe-2.5,words with speakers,49
+mistral_voxtral_mini_transcribe_3,Mistral AI,Voxtral Mini Transcribe 3,words with speakers,49
+mistral_voxtral_small_transcribe_3,Mistral AI,Voxtral Small Transcribe 3,words with speakers,49
+moss_native,OpenMOSS,"MOSS-Transcribe-Diarize (original BF16 weights, run by us)",words with speakers,49
+multitalker_parakeet_nemotron3,NVIDIA,Multitalker Parakeet + Nemotron 3 Diarization,words with speakers,15
+openai_gpt_4o_transcribe_diarize,OpenAI,gpt-4o-transcribe-diarize,words with speakers,49
+pyannoteai_precision_3_parakeet,pyannoteAI,Precision-3 + Parakeet TDT 0.6B v3,words with speakers,27
+pyannoteai_precision_3_whisper,pyannoteAI,Precision-3 + Whisper large-v3-turbo,words with speakers,49
+sarvam_saaras_v3,Sarvam AI,Saaras v3,words with speakers,27
+smallest_pulse,Smallest AI,Pulse,words with speakers,39
+soniox_v5_async,Soniox,Soniox v5 Async,words with speakers,49
+audioshake_diarizer,AudioShake,Diarization,speaker turns only,49
+diarizen_v2,BUT FIT,DiariZen v2,speaker turns only,49
+nemotron_3_diarization,NVIDIA,Nemotron 3 Diarization,speaker turns only,49
+pyannote_community_1,pyannote,Community-1,speaker turns only,49
+pyannoteai_precision_2,pyannoteAI,Precision-2,speaker turns only,49
+pyannoteai_precision_3,pyannoteAI,Precision-3,speaker turns only,49
+sortformer_4spk_v2,NVIDIA,Streaming Sortformer 4spk v2,speaker turns only,49
