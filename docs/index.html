@@ -320,7 +320,9 @@ details.more15>p{font-size:13.5px}
 #cite{margin-top:48px}
 .citebox{position:relative;background:#f7f6f2;border:1px solid var(--hair);border-radius:10px;padding:16px 18px}
 .citebox pre{margin:0;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.citebtn{margin-top:12px;padding:8px 14px;border-radius:999px;border:1px solid #2d2b7a;background:#2d2b7a;color:#fff;font-size:13px;cursor:pointer}
+.citebox[hidden]{display:none}
+.citebox{margin-top:14px}
+.citebtn{margin-top:4px;padding:8px 14px;border-radius:999px;border:1px solid #2d2b7a;background:#2d2b7a;color:#fff;font-size:13px;cursor:pointer}
 .citebtn.ok{background:#fff;color:#2d2b7a}
 .tldr{border:1px solid var(--bd);background:#faf9f6;padding:16px 20px 6px;margin:0 0 28px}
 .tldr .cap{font:11px/16px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
@@ -610,15 +612,15 @@ details.more15>p{font-size:13.5px}
 
 <section id="cite">
 <h2>Citation</h2>
-<p>If you use Real-Voice, please cite it as:</p>
-<div class="citebox"><pre id="bibtex">@misc{specific2026realvoice,
+<button class="citebtn" data-copy="bibtex" type="button">Copy BibTeX</button>
+<div class="citebox" hidden="" id="citebox"><pre id="bibtex">@misc{specific2026realvoice,
   title        = {Real-Voice 1.0: A speech-to-text diarization benchmark built on real meetings},
   author       = {{Specific Labs}},
   year         = {2026},
   month        = dec,
-  howpublished = {\url{https://claude.ai/artifact/Kz5jJGocf9W4GsrVfxqp8k}},
+  howpublished = {\url{https://withspecific.com/benchmarks}},
   note         = {128 fifteen-minute sessions from 42 meetings in six languages; ranked by cpWER}
-}</pre><button class="citebtn" data-copy="bibtex" type="button">Copy BibTeX</button></div>
+}</pre></div>
 </section>
 </article>
 </div>
@@ -740,6 +742,7 @@ details.more15>p{font-size:13.5px}
   }
   window.addEventListener('hashchange',function(){route(true);}); route(!!location.hash);
   [].forEach.call(document.querySelectorAll('.citebtn'),function(b){ b.addEventListener('click',function(){
+    var bx=document.getElementById('citebox'); if(bx) bx.hidden=false;
     var txt=document.getElementById(b.dataset.copy).textContent;
     function done(){ b.textContent='Copied'; b.classList.add('ok'); setTimeout(function(){b.textContent='Copy BibTeX'; b.classList.remove('ok');},1600); }
     try{ navigator.clipboard.writeText(txt).then(done,function(){ var r=document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected, press Ctrl/Cmd+C'; }); }
