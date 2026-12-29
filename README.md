@@ -15,9 +15,9 @@ This repository is the public part of the benchmark:
 - **57 sessions, 12.4 hours**: the 15-minute clips cut from 23 calls in English (US), English (India), English (Philippines), Spanish, Hindi, Tagalog and Bengali, exactly as every system received them. Only clips where three or more people speak are in the benchmark
 - a **reviewed reference transcript** for every session, with speaker labels and timestamps
 - the **scoring code** behind the leaderboard
-- **every system's output** on 49 of these sessions, and the scores they produce. The 8 English (US) sessions are new: their outputs and scores are not here yet
+- **every system's output** on 49 of these sessions, and the scores they produce. The outputs and scores for the 8 English (US) sessions are not here yet
 
-The leaderboard uses 128 sessions (26.6 hours) from 42 calls: 49 of these and 79 from 27 real customer meetings that are not released. The 8 English (US) sessions are not in it yet. The write-up is in [`docs/index.html`](docs/index.html).
+The leaderboard uses 212 sessions (45.2 hours) from 112 calls: these 57 and 155 from 89 real customer meetings that are not released. The write-up is in [`docs/index.html`](docs/index.html).
 
 ## Quick start
 
@@ -83,14 +83,14 @@ Before scoring, both sides go through the same normalizer (`realvoice/prep.py`):
 | RVP-EN-IN-03 | English (India) | 5 | 3 | 33 | 3,810 |
 | RVP-EN-IN-04 | English (India) | 5 | 3 | 36 | 4,893 |
 | RVP-EN-PH-01 | English (Philippines) | 5 | 5 | 61 | 5,377 |
-| RVP-EN-US-01 | English (United States) | 6 | 1 | 15 | 2,263 |
-| RVP-EN-US-02 | English (United States) | 5 | 1 | 15 | 2,129 |
-| RVP-EN-US-03 | English (United States) | 3 | 1 | 15 | 2,501 |
-| RVP-EN-US-04 | English (United States) | 4 | 1 | 15 | 2,394 |
-| RVP-EN-US-05 | English (United States) | 5 | 1 | 15 | 2,177 |
-| RVP-EN-US-06 | English (United States) | 6 | 1 | 15 | 2,839 |
-| RVP-EN-US-07 | English (United States) | 5 | 1 | 15 | 2,438 |
-| RVP-EN-US-08 | English (United States) | 3 | 1 | 15 | 2,655 |
+| RVP-EN-US-01 | English (United States) | 6 | 1 | 15 | 2,221 |
+| RVP-EN-US-02 | English (United States) | 5 | 1 | 15 | 2,074 |
+| RVP-EN-US-03 | English (United States) | 3 | 1 | 15 | 2,435 |
+| RVP-EN-US-04 | English (United States) | 4 | 1 | 15 | 2,343 |
+| RVP-EN-US-05 | English (United States) | 5 | 1 | 15 | 2,142 |
+| RVP-EN-US-06 | English (United States) | 6 | 1 | 15 | 2,817 |
+| RVP-EN-US-07 | English (United States) | 5 | 1 | 15 | 2,345 |
+| RVP-EN-US-08 | English (United States) | 3 | 1 | 15 | 2,632 |
 | RVP-ES-01 | Spanish | 4 | 4 | 55 | 9,675 |
 | RVP-ES-02 | Spanish | 4 | 3 | 41 | 6,298 |
 | RVP-ES-03 | Spanish | 4 | 5 | 61 | 7,091 |
