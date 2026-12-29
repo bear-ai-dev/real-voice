@@ -12,19 +12,19 @@ The benchmark unit is a **15-minute session**. Every call is cut into 900-second
 
 This repository is the public part of the benchmark:
 
-- **49 sessions, 10.4 hours**: the 15-minute clips cut from 15 calls in English (India), English (Philippines), Spanish, Hindi, Tagalog and Bengali, exactly as every system received them. Only clips where three or more people speak are in the benchmark
+- **57 sessions, 12.4 hours**: the 15-minute clips cut from 23 calls in English (US), English (India), English (Philippines), Spanish, Hindi, Tagalog and Bengali, exactly as every system received them. Only clips where three or more people speak are in the benchmark
 - a **reviewed reference transcript** for every session, with speaker labels and timestamps
 - the **scoring code** behind the leaderboard
-- **every system's output** on these sessions, and the scores they produce
+- **every system's output** on 49 of these sessions, and the scores they produce. The 8 English (US) sessions are new: their outputs and scores are not here yet
 
-The leaderboard uses 128 sessions (26.6 hours) from 42 calls: these 49 and 79 from 27 real customer meetings that are not released. The write-up is in [`docs/index.html`](docs/index.html).
+The leaderboard uses 128 sessions (26.6 hours) from 42 calls: 49 of these and 79 from 27 real customer meetings that are not released. The 8 English (US) sessions are not in it yet. The write-up is in [`docs/index.html`](docs/index.html).
 
 ## Quick start
 
 ```bash
 git clone https://github.com/bear-ai-dev/real-voice && cd real-voice
 pip install -r requirements.txt
-scripts/download_audio.sh                 # the 49 session clips, 0.6 GB, into data/public/sessions/ (checked against their checksums)
+scripts/download_audio.sh                 # the 57 session clips, 0.7 GB, into data/public/sessions/ (checked against their checksums)
 ```
 
 Run your system on each `data/public/sessions/<session>.flac` as a separate recording, write one `<session>.json` per session, then:
@@ -82,6 +82,14 @@ Before scoring, both sides go through the same normalizer (`realvoice/prep.py`):
 | RVP-EN-IN-03 | English (India) | 5 | 3 | 33 | 3,810 |
 | RVP-EN-IN-04 | English (India) | 5 | 3 | 36 | 4,893 |
 | RVP-EN-PH-01 | English (Philippines) | 5 | 5 | 61 | 5,377 |
+| RVP-EN-US-01 | English (United States) | 6 | 1 | 15 | 2,263 |
+| RVP-EN-US-02 | English (United States) | 5 | 1 | 15 | 2,129 |
+| RVP-EN-US-03 | English (United States) | 3 | 1 | 15 | 2,501 |
+| RVP-EN-US-04 | English (United States) | 4 | 1 | 15 | 2,394 |
+| RVP-EN-US-05 | English (United States) | 5 | 1 | 15 | 2,177 |
+| RVP-EN-US-06 | English (United States) | 6 | 1 | 15 | 2,839 |
+| RVP-EN-US-07 | English (United States) | 5 | 1 | 15 | 2,438 |
+| RVP-EN-US-08 | English (United States) | 3 | 1 | 15 | 2,655 |
 | RVP-ES-01 | Spanish | 4 | 4 | 55 | 9,675 |
 | RVP-ES-02 | Spanish | 4 | 3 | 41 | 6,298 |
 | RVP-ES-03 | Spanish | 4 | 5 | 61 | 7,091 |
@@ -92,13 +100,13 @@ Before scoring, both sides go through the same normalizer (`realvoice/prep.py`):
 | RVP-TL-01 | Tagalog | 4 | 5 | 67 | 8,279 |
 | RVP-TL-02 | Tagalog | 4 | 5 | 72 | 9,171 |
 
-Each session is the stretch from `start` to `end` (seconds into the call) in `data/public/sessions.csv`, cut from the call's mixed recording with nothing else done to the audio. `active_speakers` is the number of people who speak in the session according to the reference. Pieces of these calls where fewer than three people speak are not part of the benchmark and are not included. The clips are in the [`sessions-v1` release](https://github.com/bear-ai-dev/real-voice/releases/tag/sessions-v1); `audio_sha256` in `sessions.csv` is each file's checksum.
+Each session is the stretch from `start` to `end` (seconds into the call) in `data/public/sessions.csv`, cut from the call's mixed recording with nothing else done to the audio. `active_speakers` is the number of people who speak in the session according to the reference. Pieces of these calls where fewer than three people speak are not part of the benchmark and are not included. In the English (US) sessions, names of people, companies and places are muted; each muted span is listed in the session's `*.unscored.json` with the reason `[muted]` and is left out of scoring. The clips come as two archives, [49 sessions](https://pub-b760ad84888a45748069580c8e54b808.r2.dev/real-voice-public-sessions.tar) and [8 English (US) sessions](https://pub-b760ad84888a45748069580c8e54b808.r2.dev/real-voice-public-us-english.tar); `audio_sha256` in `sessions.csv` is each file's checksum.
 
 Audio is 16 kHz mono FLAC. The full calls are also available (`scripts/download_audio.sh --calls`, or `--speakers` for everything): each has a mixed recording (`.mix.flac`, the file the sessions were cut from) and one recording per participant (`.speakerNN.flac`). `Speaker N` in a reference is the voice on `speakerNN`; `data/public/speaker_tracks.csv` lists every track with its label. RVP-HI-02 has a sixth track, `speaker01`, for a participant who is not in the transcript. The full calls live in the [`audio-v1.1` release](https://github.com/bear-ai-dev/real-voice/releases/tag/audio-v1.1); `data/public/audio_files.csv` lists every file with its checksum.
 
 ## Results on the public sessions
 
-cpWER in %, pooled per language over the public sessions, number of sessions in brackets. Hindi and Bengali are script-blind. These are the public sessions only, so they differ from the leaderboard, which pools them with the private calls.
+cpWER in %, pooled per language over the public sessions, number of sessions in brackets. Hindi and Bengali are script-blind. The 8 English (US) sessions are not included yet. These are the public sessions only, so they differ from the leaderboard, which pools them with the private calls.
 
 | System | English (15) | Hindi (11) | Spanish (12) | Tagalog (10) | Bengali (1) |
 |---|---:|---:|---:|---:|---:|
@@ -142,10 +150,10 @@ Per-session numbers for every system are in [`results/public_scores.csv`](result
 ## Layout
 
 ```
-data/public/calls.csv           the 15 calls the sessions come from
-data/public/sessions.csv        the 49 sessions: time window, speakers, audio file and checksum
+data/public/calls.csv           the 23 calls the sessions come from
+data/public/sessions.csv        the 57 sessions: time window, speakers, audio file and checksum
 data/public/references/         scoring references per session (SegLST) and the spans left out of scoring
-data/public/sessions.sha256     checksums of the session clips (the clips are in the sessions-v1 release)
+data/public/sessions.sha256     checksums of the session clips
 data/public/audio_files.csv     the full call recordings and their checksums (audio-v1.1 release)
 data/public/speaker_tracks.csv  which per-speaker track goes with which reference label
 realvoice/prep.py               transcript clean-up and the normalizer

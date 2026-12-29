@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Download the Real-Voice public audio from the GitHub releases.
-#   scripts/download_audio.sh             the 49 scored sessions, exactly as every system received them (sessions-v1), 0.6 GB,
+# Download the Real-Voice public audio.
+#   scripts/download_audio.sh             the 57 public sessions, exactly as every system receives them, 0.7 GB,
 #                                         into data/public/sessions/
 #   scripts/download_audio.sh --calls     also the 15 full call recordings they were cut from (audio-v1.1), into data/public/audio/
 #   scripts/download_audio.sh --speakers  also the full calls' separate per-speaker recordings
-# Uses the GitHub CLI if it is installed, otherwise curl. Every file is checked against its SHA-256.
+# The full calls use the GitHub CLI if it is installed, otherwise curl. Every file is checked against its SHA-256.
 set -euo pipefail
 REPO="bear-ai-dev/real-voice"
 cd "$(dirname "$0")/.."
@@ -20,7 +20,18 @@ fetch() {  # tag, checksum file, target folder, list of files
   (cd "$dir" && for f in "$@"; do grep "  $f\$" "$OLDPWD/$sums"; done | sha256sum --check --quiet) && echo "$tag: $# files match their checksums"
 }
 
-fetch sessions-v1 data/public/sessions.sha256 data/public/sessions $(awk '{print $2}' data/public/sessions.sha256)
+sessions() {  # archives of session clips, checked against data/public/sessions.sha256
+  local base=${REAL_VOICE_AUDIO_URL:-https://pub-b760ad84888a45748069580c8e54b808.r2.dev} dir=data/public/sessions a
+  mkdir -p "$dir"
+  if ! (cd "$dir" && sha256sum --check --quiet ../sessions.sha256) >/dev/null 2>&1; then
+    for a in real-voice-public-sessions real-voice-public-us-english; do
+      curl -fL --retry 3 "$base/$a.tar" | tar -xf - -C "$dir"
+    done
+  fi
+  (cd "$dir" && sha256sum --check --quiet ../sessions.sha256) && echo "$(wc -l < data/public/sessions.sha256) session clips match their checksums"
+}
+
+sessions
 case "${1:-}" in
   --calls)    fetch audio-v1.1 data/public/audio.sha256 data/public/audio $(awk '/\.mix\.flac$/{print $2}' data/public/audio.sha256) ;;
   --speakers) fetch audio-v1.1 data/public/audio.sha256 data/public/audio $(awk '{print $2}' data/public/audio.sha256) ;;
