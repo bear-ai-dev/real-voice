@@ -5,7 +5,7 @@ Score speech-to-text output against the Real-Voice reference transcripts.
     python -m realvoice.score --hyp my_outputs/ --out my_scores.csv
 
 The benchmark unit is a 15-minute session: each call is cut into 900-second windows (data/public/sessions.csv) and every
-session is sent to a system as its own recording. scripts/download_audio.sh downloads the session audio. One JSON file per session in --hyp, named <session>.json:
+session is sent to a system as its own recording. The audio is in data/public/sessions/. One JSON file per session in --hyp, named <session>.json:
 
     {"segments": [{"start": 12.31, "end": 14.02, "speaker": "A", "text": "so yeah I have been"}, ...]}
 
